@@ -15,7 +15,7 @@ Compute Share is a shared compute marketplace for AI training — starting with 
 - **Typography:** Fustat (primary sans), DM Mono (accent)
 - **Auth:** Better Auth (email/password)
 - **Database:** PostgreSQL
-- **ORM:** Prisma (implemented with `user`, `machine`, and `job` tables)
+- **ORM:** Prisma (implemented with `user`, `machine`, `job`, and `listing` tables)
 - **Hosting:** deployment choice pending; the proposed rental architecture separates the web app and coordinator
 
 ## Design System
@@ -30,16 +30,19 @@ Compute Share is a shared compute marketplace for AI training — starting with 
 - Landing page complete (`src/app/page.tsx` + `src/components/landing/`)
 - Better Auth configured with `nextCookies()`, `secret`, and `baseURL`
 - Functional `/login` and `/signup` pages with client-side validation, error display, and loading states
-- Dashboard shell with sidebar nav for `/dashboard/machines`, `/dashboard/jobs`, `/dashboard/profile`, `/dashboard/billing`
+- Dashboard shell with sidebar nav for machines, jobs, offer drafts, browse, profile, and billing
 - Protected routes via `src/proxy.ts` with Node.js runtime
 - PostgreSQL database `computeshare` with Prisma ORM configured
 - Better Auth tables migrated: `user`, `session`, `account`, `verification`
-- Prisma schema and migrations for `user`, `machine`, and `job` tables
+- Prisma schema and migrations for `user`, `machine`, `job`, and `listing` tables
 - Server actions for machines CRUD implemented (`src/app/actions/machines.ts`)
 - `/dashboard/machines` page functional: create, delete, and online/offline status toggle
 - `/dashboard/jobs` supports owner-scoped job drafts: create, list, edit, and delete
+- `/dashboard/offers` supports owner-scoped offer drafts for existing machines; the values are not agent verified or bookable
+- `/dashboard/browse` displays verified, available offers; it remains empty until an agent can verify and publish an offer
+- `/dashboard/admin` is limited to accounts with an explicit operator grant; no admin is created by sign-up
 - `/dashboard/profile` and `/dashboard/billing` are stub placeholders
-- Current lint and TypeScript findings are recorded in `.agents/CURRENT_STATE.md`; the quality gate is not currently passing
+- `npm run check` passes lint and TypeScript; browser workflows still need end-to-end validation
 
 ## Getting Started
 
@@ -76,7 +79,12 @@ Required variables:
 
 1. Ensure PostgreSQL is running
 2. Create the `computeshare` database
-3. Run the Better Auth schema migration:
+3. Apply the Prisma migrations and generate the client:
+   ```bash
+   npx prisma migrate deploy
+   npx prisma generate
+   ```
+4. For an initial Better Auth schema setup, follow the existing auth migration workflow:
    ```bash
    npx auth@latest generate -y
    npx auth@latest migrate -y
@@ -90,6 +98,22 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+### Platform operator access
+
+Provider and renter are activities of the same signed-in account. To appoint an operator, first create their ordinary account. From a trusted machine with database access, run:
+
+```bash
+node --env-file=.env scripts/admin-access.mjs grant operator@example.com
+```
+
+To revoke an operator (after granting another if this is the last one):
+
+```bash
+node --env-file=.env scripts/admin-access.mjs revoke operator@example.com
+```
+
+The command uses `DATABASE_URL` from `.env`, requires the exact existing account email, and records each change in `admin_audit`. Keep the database credential and terminal access restricted. In a deployment where `DATABASE_URL` is already in the environment, run `node scripts/admin-access.mjs ...` without `--env-file`. No account receives admin access automatically. Operator access does not grant access to a provider host or rental guest.
+
 > **Note:** Turbopack is permanently disabled for this project. The dev server runs with `next dev --webpack`. The build script is also configured to use `--webpack`.
 
 ## Build Order
@@ -97,7 +121,8 @@ Open [http://localhost:3000](http://localhost:3000).
 1. **Step 1 — Auth** (complete): Better Auth config, login/signup with validation, protected routes, database migrated
 2. **Step 2 — Dashboard Shell** (complete): sidebar nav, stub pages for machines/jobs/profile/billing
 3. **Step 3 — Database + CRUD** (implemented, validation pending): machine management and job draft CRUD with server actions and dashboard UI
-4. **Step 4+**: Provider agent, scheduler, metering/billing
+4. **Step 4 â€” Offer drafts** (implemented, browser validation pending): provider policy drafts and an honest empty renter browse page
+5. **Step 5+**: Hardware eligibility, agent enrollment, isolated guest, secure reservation and access, then metering/billing
 
 After Step 3 is fully complete (machines + jobs CRUD), validate shell usability before building the provider agent.
 

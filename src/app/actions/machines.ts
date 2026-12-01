@@ -1,26 +1,16 @@
 "use server";
 
-import { cookies } from "next/headers";
-import { auth } from "@/lib/auth";
+import { getCurrentUserId } from "@/lib/authorization";
 import { prisma } from "@/lib/db/prisma";
 
-async function getSession() {
-  const cookieStore = await cookies();
-  return auth.api.getSession({
-    headers: new Headers({
-      cookie: cookieStore.toString(),
-    }),
-  });
-}
-
 export async function getMachines() {
-  const session = await getSession();
-  if (!session?.user) {
+  const userId = await getCurrentUserId();
+  if (!userId) {
     return { error: "Unauthorized" };
   }
 
   const machines = await prisma.machine.findMany({
-    where: { userId: session.user.id },
+    where: { userId },
     orderBy: { createdAt: "desc" },
   });
 
@@ -28,8 +18,8 @@ export async function getMachines() {
 }
 
 export async function createMachine(formData: FormData) {
-  const session = await getSession();
-  if (!session?.user) {
+  const userId = await getCurrentUserId();
+  if (!userId) {
     return { error: "Unauthorized" };
   }
 
@@ -47,7 +37,7 @@ export async function createMachine(formData: FormData) {
 
   const machine = await prisma.machine.create({
     data: {
-      userId: session.user.id,
+      userId,
       name,
       gpuModel,
       vramGb,
@@ -63,26 +53,26 @@ export async function createMachine(formData: FormData) {
 }
 
 export async function deleteMachine(id: string) {
-  const session = await getSession();
-  if (!session?.user) {
+  const userId = await getCurrentUserId();
+  if (!userId) {
     return { error: "Unauthorized" };
   }
 
   await prisma.machine.deleteMany({
-    where: { id, userId: session.user.id },
+    where: { id, userId },
   });
 
   return { success: true };
 }
 
 export async function updateMachineStatus(id: string, status: string) {
-  const session = await getSession();
-  if (!session?.user) {
+  const userId = await getCurrentUserId();
+  if (!userId) {
     return { error: "Unauthorized" };
   }
 
   const machine = await prisma.machine.updateMany({
-    where: { id, userId: session.user.id },
+    where: { id, userId },
     data: {
       status,
       lastSeenAt: status === "online" ? new Date() : null,

@@ -12,12 +12,7 @@ function Sheet({ ...props }: SheetPrimitive.Root.Props) {
 }
 
 function SheetTrigger(props: SheetPrimitive.Trigger.Props) {
-  const { render, ...rest } = props as any;
-  return (
-    <SheetPrimitive.Trigger data-slot="sheet-trigger" {...rest}>
-      {render ?? props.children}
-    </SheetPrimitive.Trigger>
-  );
+  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
 }
 
 function SheetClose({ ...props }: SheetPrimitive.Close.Props) {

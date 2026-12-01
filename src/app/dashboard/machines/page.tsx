@@ -18,7 +18,6 @@ type Machine = {
   ramGb: number;
   hourlyRate: number;
   location: string | null;
-  createdAt: string;
 };
 
 export default function MachinesPage() {

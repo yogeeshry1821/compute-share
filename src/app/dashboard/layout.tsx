@@ -1,9 +1,11 @@
 import { DashboardShell } from "@/components/dashboard/dashboard-shell";
+import { isCurrentUserAdmin } from "@/lib/authorization";
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <DashboardShell>{children}</DashboardShell>;
+  const isAdmin = await isCurrentUserAdmin();
+  return <DashboardShell isAdmin={isAdmin}>{children}</DashboardShell>;
 }

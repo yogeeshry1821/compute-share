@@ -53,6 +53,8 @@ next-env.d.ts
 !/.agents/decisions/
 /.agents/decisions/*
 !/.agents/decisions/TEMPLATE.md
+!/.agents/decisions/ADR-001-rental-trust-boundary.md
+!/.agents/decisions/ADR-002-human-authorization.md
 /.github/workflows/quality.yml
 
 .kilo

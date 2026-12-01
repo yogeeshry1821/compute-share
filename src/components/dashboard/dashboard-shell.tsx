@@ -7,13 +7,15 @@ import { User, SignOut } from "@phosphor-icons/react";
 import { useAuth } from "@/components/auth/auth-provider";
 
 const navItems = [
+  { href: "/dashboard/browse", label: "Browse compute" },
   { href: "/dashboard/machines", label: "Machines" },
+  { href: "/dashboard/offers", label: "My offers" },
   { href: "/dashboard/jobs", label: "Jobs" },
   { href: "/dashboard/profile", label: "Profile" },
   { href: "/dashboard/billing", label: "Billing" },
 ];
 
-export function DashboardShell({ children }: { children: React.ReactNode }) {
+export function DashboardShell({ children, isAdmin }: { children: React.ReactNode; isAdmin: boolean }) {
   const pathname = usePathname();
   const { session } = useAuth();
 
@@ -34,6 +36,11 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 </Button>
               </Link>
             ))}
+            {isAdmin && (
+              <Link href="/dashboard/admin">
+                <Button variant={pathname === "/dashboard/admin" ? "secondary" : "ghost"} className="w-full justify-start">Administration</Button>
+              </Link>
+            )}
           </nav>
           <div className="border-t border-border p-4">
             <div className="mb-3 flex items-center gap-3">

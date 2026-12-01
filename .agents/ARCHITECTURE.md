@@ -12,9 +12,13 @@ Browser
   -> PostgreSQL
 ```
 
-The provider agent, scheduler, execution plane, and metering system are future boundaries and do not exist yet.
+Provider offer drafts are stored in the `listing` table, one per existing machine. Authenticated owners can edit or remove drafts. The renter browse query requires an available listing, a verification timestamp, and recent machine presence; no current web action can set an offer available or verified. The manual machine online toggle is not proof of agent presence. Booking remains disabled.
 
-The proposed next architecture uses separate web and coordinator deployments plus a Rust provider agent. The renter selects a listing and receives access only to an isolated guest, never the provider host. This is a proposal, not implemented architecture; its trust and protocol decisions require ADRs before adding these boundaries.
+Better Auth identifies a human account. Provider and renter access is contextual: machine and offer actions check owner user ID, and future rental access will check reservation ownership. `admin_grant` is a separate, revocable platform operator grant. The admin page checks it against the database on each request; public sign-up cannot assign it. `admin_audit` records trusted database-operator grant changes. See `decisions/ADR-002-human-authorization.md`.
+
+The provider agent, coordinator, guest execution plane, and metering system are future boundaries and do not exist yet.
+
+The proposed next architecture uses separate web and coordinator deployments plus a Rust provider agent. The renter selects a listing and receives access only to an isolated guest, never the provider host. The trust boundary is recorded in `decisions/ADR-001-rental-trust-boundary.md`; identity, protocol, transport, and VM backend decisions still need ADRs before adding these boundaries.
 
 ## Code boundaries
 
@@ -45,7 +49,7 @@ The proposed next architecture uses separate web and coordinator deployments plu
 
 Before adding a provider agent or job execution:
 
-- Write an ADR for the trust model and communication protocol.
+- Write ADRs for device enrollment, communication protocol, transport, and isolation backend, building on ADR-001 and ADR-002.
 - Separate control-plane state from workload execution.
 - Define idempotency, heartbeats, timeouts, retries, and terminal job states.
 - Threat-model arbitrary workload execution before exposing it beyond a controlled machine.

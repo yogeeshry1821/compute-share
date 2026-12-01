@@ -18,8 +18,30 @@ model User {
 
   machines Machine[]
   jobs     Job[]
+  adminGrant AdminGrant?
 
   @@map("user")
+}
+
+model AdminGrant {
+  userId    String    @id
+  grantedAt DateTime  @default(now())
+  revokedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("admin_grant")
+}
+
+model AdminAudit {
+  id           String   @id @default(cuid())
+  actorKind    String
+  action       String
+  targetUserId String
+  createdAt    DateTime @default(now())
+
+  @@index([targetUserId, createdAt])
+  @@map("admin_audit")
 }
 
 model Machine {
@@ -40,8 +62,30 @@ model Machine {
   updatedAt    DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing Listing?
 
   @@map("machine")
+}
+
+model Listing {
+  id              String   @id @default(cuid())
+  machineId       String   @unique
+  title           String
+  description     String?
+  vcpuCores       Int
+  ramGb           Int
+  diskGb          Int
+  hourlyRateCents Int
+  allowInternet   Boolean  @default(false)
+  status          String   @default("draft")
+  verifiedAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  machine Machine @relation(fields: [machineId], references: [id], onDelete: Cascade)
+
+  @@index([status, verifiedAt])
+  @@map("listing")
 }
 
 model Job {

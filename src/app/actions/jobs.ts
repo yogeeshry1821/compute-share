@@ -1,16 +1,7 @@
 "use server";
 
-import { cookies } from "next/headers";
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
-
-async function getUserId() {
-  const cookieStore = await cookies();
-  const session = await auth.api.getSession({
-    headers: new Headers({ cookie: cookieStore.toString() }),
-  });
-  return session?.user?.id;
-}
+import { getCurrentUserId } from "@/lib/authorization";
 
 function parseJob(formData: FormData) {
   const rawTitle = formData.get("title");
@@ -23,7 +14,7 @@ function parseJob(formData: FormData) {
 }
 
 export async function getJobs() {
-  const userId = await getUserId();
+  const userId = await getCurrentUserId();
   if (!userId) return { error: "Unauthorized" };
   const jobs = await prisma.job.findMany({
     where: { userId },
@@ -34,7 +25,7 @@ export async function getJobs() {
 }
 
 export async function createJob(formData: FormData) {
-  const userId = await getUserId();
+  const userId = await getCurrentUserId();
   if (!userId) return { error: "Unauthorized" };
   const data = parseJob(formData);
   if (!data) return { error: "Enter a title (up to 120 characters) and a description under 2,000 characters." };
@@ -43,7 +34,7 @@ export async function createJob(formData: FormData) {
 }
 
 export async function updateJob(id: string, formData: FormData) {
-  const userId = await getUserId();
+  const userId = await getCurrentUserId();
   if (!userId) return { error: "Unauthorized" };
   if (!id) return { error: "Job not found" };
   const data = parseJob(formData);
@@ -54,7 +45,7 @@ export async function updateJob(id: string, formData: FormData) {
 }
 
 export async function deleteJob(id: string) {
-  const userId = await getUserId();
+  const userId = await getCurrentUserId();
   if (!userId) return { error: "Unauthorized" };
   if (!id) return { error: "Job not found" };
   const result = await prisma.job.deleteMany({ where: { id, userId, status: "draft" } });

@@ -19,12 +19,15 @@ For the dated implementation and database audit, see `CURRENT_STATE.md`.
 - Protected dashboard shell
 - Machine creation, deletion, and online/offline status changes
 - Job draft creation, listing, editing, and deletion
+- Provider offer drafts per machine, with requested CPU, RAM, disk, indicative price, and guest internet preference
+- Renter browse page, currently empty until offers are verified by a future provider agent
+- Explicit platform operator grant and protected administration page; provider and renter use the same account identity
 - Placeholder routes for profile and billing
 
 ## Near-term sequence
 
-1. Validate the existing machine and job draft workflows and restore the quality gate.
-2. Resolve the rental trust model, eligible hardware, isolated guest, and secure session design in ADRs.
+1. Validate machine, job, and offer draft workflows end to end. The lint and TypeScript gate now passes.
+2. Inventory candidate hardware and resolve device enrollment, eligible isolation backends, and secure session design in ADRs. Human authorization and the host/guest trust boundary are recorded in ADR-002 and ADR-001.
 3. Build provider enrollment, verified listings, reservations, and a narrow two-PC guest-access pilot.
 4. Expand supported hardware and add metering/billing only after session lifecycle and isolation are reliable.
 
