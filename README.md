@@ -15,7 +15,7 @@ Compute Share is a shared compute marketplace for AI training — starting with 
 - **Typography:** Fustat (primary sans), DM Mono (accent)
 - **Auth:** Better Auth (email/password)
 - **Database:** PostgreSQL
-- **ORM:** Prisma (implemented with `user` and `machine` tables)
+- **ORM:** Prisma (implemented with `user`, `machine`, and `job` tables)
 - **Hosting:** Vercel (planned)
 
 ## Design System
@@ -34,11 +34,12 @@ Compute Share is a shared compute marketplace for AI training — starting with 
 - Protected routes via `src/proxy.ts` with Node.js runtime
 - PostgreSQL database `computeshare` with Prisma ORM configured
 - Better Auth tables migrated: `user`, `session`, `account`, `verification`
-- Prisma schema pushed with `user` and `machine` tables
+- Prisma schema and migrations for `user`, `machine`, and `job` tables
 - Server actions for machines CRUD implemented (`src/app/actions/machines.ts`)
 - `/dashboard/machines` page functional: create, delete, and online/offline status toggle
-- `/dashboard/jobs`, `/dashboard/profile`, `/dashboard/billing` are stub placeholders
-- Build and lint verified with `next build --webpack` and `eslint`
+- `/dashboard/jobs` supports owner-scoped job drafts: create, list, edit, and delete
+- `/dashboard/profile` and `/dashboard/billing` are stub placeholders
+- Current lint and TypeScript findings are recorded in `.agents/CURRENT_STATE.md`; the quality gate is not currently passing
 
 ## Getting Started
 
@@ -95,7 +96,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 1. **Step 1 — Auth** (complete): Better Auth config, login/signup with validation, protected routes, database migrated
 2. **Step 2 — Dashboard Shell** (complete): sidebar nav, stub pages for machines/jobs/profile/billing
-3. **Step 3 — Database + CRUD** (partial): Prisma schema pushed, machines CRUD with server actions and full UI, jobs CRUD not started
+3. **Step 3 — Database + CRUD** (implemented, validation pending): machine management and job draft CRUD with server actions and dashboard UI
 4. **Step 4+**: Provider agent, scheduler, metering/billing
 
 After Step 3 is fully complete (machines + jobs CRUD), validate shell usability before building the provider agent.
@@ -126,7 +127,7 @@ src/
       layout.tsx               # Dashboard shell layout
       page.tsx                 # Redirects to /dashboard/machines
       machines/page.tsx        # Full CRUD UI for machines
-      jobs/page.tsx            # Stub page
+      jobs/page.tsx            # Job draft management
       profile/page.tsx         # Stub page
       billing/page.tsx         # Stub page
       actions/
