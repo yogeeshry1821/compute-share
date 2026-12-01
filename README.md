@@ -16,7 +16,7 @@ Compute Share is a shared compute marketplace for AI training — starting with 
 - **Auth:** Better Auth (email/password)
 - **Database:** PostgreSQL
 - **ORM:** Prisma (implemented with `user`, `machine`, and `job` tables)
-- **Hosting:** Vercel (planned)
+- **Hosting:** deployment choice pending; the proposed rental architecture separates the web app and coordinator
 
 ## Design System
 

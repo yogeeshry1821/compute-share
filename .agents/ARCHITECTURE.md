@@ -14,6 +14,8 @@ Browser
 
 The provider agent, scheduler, execution plane, and metering system are future boundaries and do not exist yet.
 
+The proposed next architecture uses separate web and coordinator deployments plus a Rust provider agent. The renter selects a listing and receives access only to an isolated guest, never the provider host. This is a proposal, not implemented architecture; its trust and protocol decisions require ADRs before adding these boundaries.
+
 ## Code boundaries
 
 - `src/app/` owns routes, layouts, route handlers, and server actions.

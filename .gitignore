@@ -49,6 +49,10 @@ next-env.d.ts
 !/.agents/ARCHITECTURE.md
 !/.agents/QUALITY.md
 !/.agents/CURRENT_STATE.md
+/.agents/plans/
+!/.agents/decisions/
+/.agents/decisions/*
+!/.agents/decisions/TEMPLATE.md
 /.github/workflows/quality.yml
 
 .kilo

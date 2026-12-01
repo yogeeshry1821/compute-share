@@ -38,7 +38,7 @@ Use `npm run check` as the routine code-quality gate. Do not run `npm run build`
 ## Agentic workflow
 
 1. Read `.agents/PRODUCT.md`, `.agents/ARCHITECTURE.md`, and `.agents/CURRENT_STATE.md` before proposing changes. Treat the current-state document as a dated snapshot; verify relevant code and checks before continuing from it.
-2. For a small, local change, proceed directly. For work spanning multiple files or involving data, auth, or architecture, create an execution plan from `.agents/plans/TEMPLATE.md` before coding.
+2. For a small, local change, proceed directly. For work spanning multiple files or involving data, auth, or architecture, create a local execution plan before coding; use `.agents/plans/TEMPLATE.md` when it is available.
 3. State assumptions and acceptance criteria in the plan. Keep the plan updated as facts change.
 4. Implement the smallest complete vertical slice. Do not bundle unrelated cleanup.
 5. Validate using `.agents/QUALITY.md`. Fix failures caused by the change; report unrelated pre-existing failures separately.
