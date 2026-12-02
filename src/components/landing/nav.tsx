@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { ListIcon, SignOut, User } from "@phosphor-icons/react";
+import { ListIcon, User } from "@phosphor-icons/react";
 import { useAuth } from "@/components/auth/auth-provider";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 
 const links = [
   { href: "#how-it-works", label: "How it works" },
@@ -39,12 +40,7 @@ export function Nav() {
                 {session.user.name || session.user.email}
               </Button>
             </Link>
-            <form action="/api/auth/sign-out" method="POST">
-              <Button type="submit" variant="ghost" size="sm">
-                <SignOut className="mr-2 size-4" />
-                Sign out
-              </Button>
-            </form>
+            <SignOutButton redirectTo="/" variant="ghost" size="sm" />
           </div>
         ) : (
           <Link href="/login">
@@ -78,12 +74,7 @@ export function Nav() {
                     Dashboard
                   </Button>
                 </Link>
-                <form action="/api/auth/sign-out" method="POST">
-                  <Button type="submit" variant="outline" className="w-full">
-                    <SignOut className="mr-2 size-4" />
-                    Sign out
-                  </Button>
-                </form>
+                <SignOutButton redirectTo="/" variant="outline" className="w-full" />
               </>
             ) : (
               <Link href="/login" onClick={() => setOpen(false)}>

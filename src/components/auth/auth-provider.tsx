@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, ReactNode } from "react";
 import { useSession } from "@/lib/auth-client";
+import { SessionExpiry } from "@/components/auth/session-expiry";
 
 type AuthContextType = {
   session: ReturnType<typeof useSession>["data"];
@@ -21,6 +22,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return (
     <AuthContext.Provider value={value}>
       {children}
+      {session && (
+        <SessionExpiry
+          createdAt={session.session.createdAt}
+          expiresAt={session.session.expiresAt}
+        />
+      )}
     </AuthContext.Provider>
   );
 }

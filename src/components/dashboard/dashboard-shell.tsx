@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { User, SignOut } from "@phosphor-icons/react";
+import { User } from "@phosphor-icons/react";
 import { useAuth } from "@/components/auth/auth-provider";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 
 const navItems = [
   { href: "/dashboard/browse", label: "Browse compute" },
@@ -53,16 +54,7 @@ export function DashboardShell({ children, isAdmin }: { children: React.ReactNod
                 </p>
               </div>
             </div>
-            <form action="/api/auth/sign-out" method="POST">
-              <Button
-                type="submit"
-                variant="outline"
-                size="sm"
-                className="w-full">
-                <SignOut className="mr-2 size-4" />
-                Sign out
-              </Button>
-            </form>
+            <SignOutButton variant="outline" size="sm" className="w-full" />
           </div>
         </div>
       </aside>
